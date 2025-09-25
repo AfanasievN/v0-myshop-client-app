@@ -4,7 +4,7 @@ import type React from "react"
 
 import { useEffect } from "react"
 import { useRouter } from "next/navigation"
-import { useAuthStore } from "@/shared/stores/auth-store"
+import { useAuth } from "@/shared/hooks/useAuth"
 import { MerchantHeader } from "@/widgets/merchant-header/ui/merchant-header"
 
 export default function MerchantLayout({
@@ -13,7 +13,7 @@ export default function MerchantLayout({
   children: React.ReactNode
 }) {
   const router = useRouter()
-  const { user, isAuthenticated } = useAuthStore()
+  const { user, isAuthenticated } = useAuth()
 
   useEffect(() => {
     if (!isAuthenticated) {

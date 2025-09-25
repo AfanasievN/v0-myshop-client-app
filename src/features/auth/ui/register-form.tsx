@@ -2,7 +2,7 @@
 
 import type React from "react"
 
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { Button } from "@/shared/ui/shadcn/button"
 import { Input } from "@/shared/ui/shadcn/input"
 import { Label } from "@/shared/ui/shadcn/label"
@@ -10,7 +10,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/sha
 import { Alert, AlertDescription } from "@/shared/ui/shadcn/alert"
 import { RadioGroup, RadioGroupItem } from "@/shared/ui/shadcn/radio-group"
 import { Eye, EyeOff, Loader2 } from "lucide-react"
-import { useAuthStore } from "@/shared/stores/auth-store"
+import { useAuth } from "@/shared/hooks/useAuth"
 import Link from "next/link"
 
 interface RegisterFormProps {
@@ -24,18 +24,20 @@ export function RegisterForm({ onSuccess }: RegisterFormProps) {
   const [role, setRole] = useState<"customer" | "merchant">("customer")
   const [showPassword, setShowPassword] = useState(false)
 
-  const { register, isLoading, error, clearError } = useAuthStore()
+  const { register, isLoading, error, clearError, isAuthenticated } = useAuth()
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     clearError()
 
     await register({ email, password, name, role })
+  }
 
-    if (useAuthStore.getState().isAuthenticated) {
+  useEffect(() => {
+    if (isAuthenticated) {
       onSuccess?.()
     }
-  }
+  }, [isAuthenticated, onSuccess])
 
   return (
     <Card className="w-full max-w-md mx-auto">

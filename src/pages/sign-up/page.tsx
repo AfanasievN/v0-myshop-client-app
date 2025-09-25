@@ -3,11 +3,11 @@
 import { useEffect } from "react"
 import { useRouter } from "next/navigation"
 import { RegisterForm } from "@/features/auth/ui/register-form"
-import { useAuthStore } from "@/shared/stores/auth-store"
+import { useAuth } from "@/shared/hooks/useAuth"
 
 export default function SignUpPage() {
   const router = useRouter()
-  const { isAuthenticated } = useAuthStore()
+  const { isAuthenticated } = useAuth()
 
   useEffect(() => {
     if (isAuthenticated) {

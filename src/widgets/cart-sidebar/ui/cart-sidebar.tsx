@@ -7,7 +7,7 @@ import { Button } from "@/shared/ui/shadcn/button"
 import { Badge } from "@/shared/ui/shadcn/badge"
 import { ScrollArea } from "@/shared/ui/shadcn/scroll-area"
 import { ShoppingCart, Plus, Minus, X } from "lucide-react"
-import { useCartStore } from "@/shared/stores/cart-store"
+import { useCart } from "@/shared/hooks/useCart"
 import Link from "next/link"
 
 interface CartSidebarProps {
@@ -15,7 +15,7 @@ interface CartSidebarProps {
 }
 
 export function CartSidebar({ children }: CartSidebarProps) {
-  const { items, totalItems, totalPrice, updateQuantity, removeItem } = useCartStore()
+  const { items, totalItems, totalPrice, updateQuantity, removeItem } = useCart()
 
   return (
     <Sheet>

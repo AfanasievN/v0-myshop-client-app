@@ -52,12 +52,12 @@
   --tertiary-foreground: var(--basic-white);
   --muted: var(--gray-blocks);
   --muted-foreground: var(--gray-text);
-  --accent: var(--gray-stroke);
-  --accent-foreground: var(--brand-night);
+  --accent: var(--brand-fuchsia);
+  --accent-foreground: var(--basic-white);
   --destructive: var(--basic-red);
   --destructive-foreground: var(--basic-white);
   --border: var(--gray-stroke);
-  --input: var(--gray-blocks);
+  --input: var(--gray-stroke);
   --ring: var(--brand-lime);
   --success: var(--basic-green);
   --success-foreground: var(--basic-white);
@@ -97,7 +97,7 @@
   --popover-foreground: var(--basic-white);
   --muted: #333333;
   --muted-foreground: var(--gray-background);
-  --accent: #333333;
+  --accent: var(--brand-fuchsia);
   --accent-foreground: var(--basic-white);
   --border: #333333;
   --input: #333333;

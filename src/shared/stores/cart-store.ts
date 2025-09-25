@@ -3,7 +3,7 @@ import { persist } from "zustand/middleware"
 import type { CartItem, Cart } from "@/shared/types/cart"
 import type { Product } from "@/shared/types/product"
 
-interface CartStore extends Cart {
+export interface CartStore extends Cart {
   addItem: (product: Product, quantity?: number) => void
   removeItem: (productId: string) => void
   updateQuantity: (productId: string, quantity: number) => void
@@ -101,6 +101,8 @@ export const useCartStore = create<CartStore>()(
     },
   ),
 )
+
+export type { CartStore }
 
 function calculateTotals(items: CartItem[]) {
   const totalItems = items.reduce((sum, item) => sum + item.quantity, 0)

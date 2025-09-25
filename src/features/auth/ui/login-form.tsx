@@ -2,14 +2,14 @@
 
 import type React from "react"
 
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { Button } from "@/shared/ui/shadcn/button"
 import { Input } from "@/shared/ui/shadcn/input"
 import { Label } from "@/shared/ui/shadcn/label"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/shared/ui/shadcn/card"
 import { Alert, AlertDescription } from "@/shared/ui/shadcn/alert"
 import { Eye, EyeOff, Loader2 } from "lucide-react"
-import { useAuthStore } from "@/shared/stores/auth-store"
+import { useAuth } from "@/shared/hooks/useAuth"
 import Link from "next/link"
 
 interface LoginFormProps {
@@ -21,18 +21,20 @@ export function LoginForm({ onSuccess }: LoginFormProps) {
   const [password, setPassword] = useState("")
   const [showPassword, setShowPassword] = useState(false)
 
-  const { login, isLoading, error, clearError } = useAuthStore()
+  const { login, isLoading, error, clearError, isAuthenticated } = useAuth()
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     clearError()
 
     await login({ email, password })
+  }
 
-    if (useAuthStore.getState().isAuthenticated) {
+  useEffect(() => {
+    if (isAuthenticated) {
       onSuccess?.()
     }
-  }
+  }, [isAuthenticated, onSuccess])
 
   return (
     <Card className="w-full max-w-md mx-auto">

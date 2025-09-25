@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation"
 import { Button } from "@/shared/ui/shadcn/button"
 import { Sheet, SheetContent, SheetTrigger } from "@/shared/ui/shadcn/sheet"
 import { LayoutDashboard, Package, ShoppingCart, BarChart3, Settings, Menu, LogOut, Store } from "lucide-react"
-import { useAuthStore } from "@/shared/stores/auth-store"
+import { useAuth } from "@/shared/hooks/useAuth"
 
 const navigation = [
   {
@@ -38,7 +38,7 @@ const navigation = [
 
 export function MerchantSidebar() {
   const pathname = usePathname()
-  const { user, logout } = useAuthStore()
+  const { user, logout } = useAuth()
   const [open, setOpen] = useState(false)
 
   const SidebarContent = () => (

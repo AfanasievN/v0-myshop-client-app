@@ -4,10 +4,10 @@ import { Button } from "@/shared/ui/shadcn/button"
 import { Badge } from "@/shared/ui/shadcn/badge"
 import { ShoppingCart } from "lucide-react"
 import { CartSidebar } from "@/widgets/cart-sidebar/ui/cart-sidebar"
-import { useCartStore } from "@/shared/stores/cart-store"
+import { useCart } from "@/shared/hooks/useCart"
 
 export function CartButton() {
-  const { totalItems } = useCartStore()
+  const totalItems = useCart((state) => state.totalItems)
 
   return (
     <CartSidebar>

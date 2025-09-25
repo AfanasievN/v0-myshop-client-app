@@ -2,7 +2,7 @@
 
 import { Button } from "@/shared/ui/shadcn/button"
 import { ShoppingCart, Plus, Minus } from "lucide-react"
-import { useCartStore } from "@/shared/stores/cart-store"
+import { useCart } from "@/shared/hooks/useCart"
 import type { Product } from "@/shared/types/product"
 
 interface AddToCartButtonProps {
@@ -18,7 +18,7 @@ export function AddToCartButton({
   size = "default",
   showQuantity = false,
 }: AddToCartButtonProps) {
-  const { addItem, updateQuantity, getItemQuantity, isItemInCart } = useCartStore()
+  const { addItem, updateQuantity, getItemQuantity, isItemInCart } = useCart()
   const quantity = getItemQuantity(product.id)
   const inCart = isItemInCart(product.id)
 

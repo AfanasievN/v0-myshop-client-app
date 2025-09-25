@@ -1,8 +1,7 @@
 "use client"
 
 import { useState, useMemo } from "react"
-import { Header } from "@/widgets/header/header"
-import { Footer } from "@/widgets/footer/footer"
+import { PageLayout } from "@/shared/ui/layout/page-layout"
 import { ProductGrid } from "@/widgets/product-grid/ui/product-grid"
 import { SearchFilters } from "@/features/search/ui/search-filters"
 import { SortDropdown } from "@/features/search/ui/sort-dropdown"
@@ -91,99 +90,88 @@ export default function ProductsPage() {
   }
 
   return (
-    <div className="min-h-screen bg-background">
-      <Header />
+    <PageLayout
+      title="Каталог"
+      breadcrumbs={[{ label: "Каталог товаров" }]}
+    >
+      <div className="flex flex-col gap-8 lg:flex-row">
+        <aside className="hidden w-80 flex-shrink-0 lg:block">
+          <SearchFilters
+            filters={filters}
+            onFiltersChange={handleFiltersChange}
+            onClearFilters={handleClearFilters}
+          />
+        </aside>
 
-      <main className="container mx-auto px-4 py-8">
-        <div className="flex flex-col lg:flex-row gap-8">
-          {/* Desktop Filters Sidebar */}
-          <aside className="hidden lg:block w-80 flex-shrink-0">
-            <SearchFilters
-              filters={filters}
-              onFiltersChange={handleFiltersChange}
-              onClearFilters={handleClearFilters}
-            />
-          </aside>
-
-          {/* Main Content */}
-          <div className="flex-1 space-y-6">
-            {/* Header */}
-            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-              <div>
-                <h1 className="text-2xl md:text-3xl font-bold text-foreground">Каталог товаров</h1>
-                <p className="text-muted-foreground">Найдено {filteredProducts.length} товаров</p>
-              </div>
-
-              <div className="flex items-center gap-4">
-                {/* Mobile Filters */}
-                <Sheet>
-                  <SheetTrigger asChild>
-                    <Button variant="outline" size="sm" className="lg:hidden bg-transparent">
-                      <Filter className="w-4 h-4 mr-2" />
-                      Фильтры
-                    </Button>
-                  </SheetTrigger>
-                  <SheetContent side="left" className="w-80 overflow-y-auto">
-                    <div className="py-6">
-                      <SearchFilters
-                        filters={filters}
-                        onFiltersChange={handleFiltersChange}
-                        onClearFilters={handleClearFilters}
-                      />
-                    </div>
-                  </SheetContent>
-                </Sheet>
-
-                {/* View Mode Toggle */}
-                <div className="flex items-center border rounded-lg p-1">
-                  <Button
-                    variant={viewMode === "grid" ? "default" : "ghost"}
-                    size="sm"
-                    onClick={() => setViewMode("grid")}
-                  >
-                    <Grid className="w-4 h-4" />
-                  </Button>
-                  <Button
-                    variant={viewMode === "list" ? "default" : "ghost"}
-                    size="sm"
-                    onClick={() => setViewMode("list")}
-                  >
-                    <List className="w-4 h-4" />
-                  </Button>
-                </div>
-
-                {/* Sort Dropdown */}
-                <SortDropdown sortBy={filters.sortBy} onSortChange={handleSortChange} />
-              </div>
+        <div className="flex-1 space-y-6">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <h1 className="text-2xl font-bold text-foreground md:text-3xl">Каталог товаров</h1>
+              <p className="text-muted-foreground">Найдено {filteredProducts.length} товаров</p>
             </div>
 
-            {/* Products Grid */}
-            {paginatedProducts.length > 0 ? (
-              <ProductGrid
-                products={paginatedProducts}
-                onAddToCart={(productId) => console.log("Add to cart:", productId)}
-                onToggleWishlist={(productId) => console.log("Toggle wishlist:", productId)}
-              />
-            ) : (
-              <div className="text-center py-12">
-                <p className="text-muted-foreground text-lg">Товары не найдены</p>
-                <Button variant="outline" onClick={handleClearFilters} className="mt-4 bg-transparent">
-                  Очистить фильтры
+            <div className="flex items-center gap-4">
+              <Sheet>
+                <SheetTrigger asChild>
+                  <Button variant="outline" size="sm" className="bg-transparent lg:hidden">
+                    <Filter className="mr-2 h-4 w-4" />
+                    Фильтры
+                  </Button>
+                </SheetTrigger>
+                <SheetContent side="left" className="w-80 overflow-y-auto">
+                  <div className="py-6">
+                    <SearchFilters
+                      filters={filters}
+                      onFiltersChange={handleFiltersChange}
+                      onClearFilters={handleClearFilters}
+                    />
+                  </div>
+                </SheetContent>
+              </Sheet>
+
+              <div className="flex items-center rounded-lg border p-1">
+                <Button
+                  variant={viewMode === "grid" ? "default" : "ghost"}
+                  size="sm"
+                  onClick={() => setViewMode("grid")}
+                >
+                  <Grid className="h-4 w-4" />
+                </Button>
+                <Button
+                  variant={viewMode === "list" ? "default" : "ghost"}
+                  size="sm"
+                  onClick={() => setViewMode("list")}
+                >
+                  <List className="h-4 w-4" />
                 </Button>
               </div>
-            )}
 
-            {/* Pagination */}
-            {totalPages > 1 && (
-              <div className="flex justify-center pt-8">
-                <Pagination currentPage={currentPage} totalPages={totalPages} onPageChange={setCurrentPage} />
-              </div>
-            )}
+              <SortDropdown sortBy={filters.sortBy} onSortChange={handleSortChange} />
+            </div>
           </div>
-        </div>
-      </main>
 
-      <Footer />
-    </div>
+          {paginatedProducts.length > 0 ? (
+            <ProductGrid
+              products={paginatedProducts}
+              onAddToCart={(productId) => console.log("Add to cart:", productId)}
+              onToggleWishlist={(productId) => console.log("Toggle wishlist:", productId)}
+            />
+          ) : (
+            <div className="py-12 text-center">
+              <p className="text-lg text-muted-foreground">Товары не найдены</p>
+              <Button variant="outline" onClick={handleClearFilters} className="mt-4 bg-transparent">
+                Очистить фильтры
+              </Button>
+            </div>
+          )}
+
+          {totalPages > 1 && (
+            <div className="flex justify-center pt-8">
+              <Pagination currentPage={currentPage} totalPages={totalPages} onPageChange={setCurrentPage} />
+            </div>
+          )}
+        </div>
+      </div>
+    </PageLayout>
   )
 }

@@ -2,7 +2,7 @@ import { create } from "zustand"
 import { persist } from "zustand/middleware"
 import type { User, AuthState, LoginCredentials, RegisterCredentials } from "@/shared/types/user"
 
-interface AuthStore extends AuthState {
+export interface AuthStore extends AuthState {
   login: (credentials: LoginCredentials) => Promise<void>
   register: (credentials: RegisterCredentials) => Promise<void>
   logout: () => void
@@ -143,3 +143,5 @@ export const useAuthStore = create<AuthStore>()(
     },
   ),
 )
+
+export type { AuthStore }
