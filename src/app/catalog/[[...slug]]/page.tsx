@@ -1,14 +1,21 @@
-"use client"
-
-import { useParams } from "next/navigation"
-
+import { CategoryPageContent } from "@/features/catalog/ui/category-page-content"
 import ProductsPage from "@/pages/products/page"
-import CategoryPage from "@/pages/categories/[slug]/page"
 
-export default function CatalogCatchAllPage() {
-  const params = useParams()
-  const slugParam = params?.slug
-  const hasSlug = Array.isArray(slugParam) ? slugParam.length > 0 : Boolean(slugParam)
+interface CatalogCatchAllPageProps {
+  params: { slug?: string | string[] }
+}
 
-  return hasSlug ? <CategoryPage /> : <ProductsPage />
+export default function CatalogCatchAllPage({ params }: CatalogCatchAllPageProps) {
+  const slugParam = params.slug
+  const slugSegments = Array.isArray(slugParam)
+    ? slugParam
+    : slugParam
+      ? [slugParam]
+      : []
+
+  if (slugSegments.length === 0) {
+    return <ProductsPage />
+  }
+
+  return <CategoryPageContent slugSegments={slugSegments} />
 }

@@ -1,1 +1,3 @@
-export { default } from "@/pages/categories/[slug]/loading";
+export default function Loading() {
+  return null
+}

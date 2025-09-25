@@ -10,13 +10,13 @@ import {
   storeShowcase,
   curatedCollections,
   getHomeProducts,
-} from "./model/mock"
-import { HomeHero } from "./ui/hero"
-import { CategoryShortcuts } from "./ui/category-shortcuts"
-import { HomeProductSection } from "./ui/home-product-section"
-import { PromoHighlight, CuratedCollections } from "./ui/promo-blocks"
-import { GiftCardsSection } from "./ui/gift-cards"
-import { StoresShowcase } from "./ui/stores-showcase"
+} from "@/widgets/home-page/model/mock"
+import { HomeHero } from "@/widgets/home-page/ui/hero"
+import { CategoryShortcuts } from "@/widgets/home-page/ui/category-shortcuts"
+import { HomeProductSection } from "@/widgets/home-page/ui/home-product-section"
+import { PromoHighlight, CuratedCollections } from "@/widgets/home-page/ui/promo-blocks"
+import { GiftCardsSection } from "@/widgets/home-page/ui/gift-cards"
+import { StoresShowcase } from "@/widgets/home-page/ui/stores-showcase"
 
 export default function HomePage() {
   const { recommended, bestDeals, newArrivals } = getHomeProducts(mockProducts)
