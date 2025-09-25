@@ -41,7 +41,7 @@ export function CartSidebar({ children }: CartSidebarProps) {
               <p className="text-muted-foreground">Добавьте товары, чтобы начать покупки</p>
             </div>
             <Button asChild>
-              <Link href="/products">Перейти к покупкам</Link>
+              <Link href="/catalog">Перейти к покупкам</Link>
             </Button>
           </div>
         ) : (
@@ -110,7 +110,7 @@ export function CartSidebar({ children }: CartSidebarProps) {
               </div>
               <div className="space-y-2">
                 <Button asChild className="w-full" size="lg">
-                  <Link href="/checkout">Оформить заказ</Link>
+                  <Link href="/cart/checkout">Оформить заказ</Link>
                 </Button>
                 <Button asChild variant="outline" className="w-full bg-transparent">
                   <Link href="/cart">Перейти в корзину</Link>

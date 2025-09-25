@@ -1,15 +1,16 @@
 "use client"
 
 import Link from "next/link"
-import { Home, Grid3X3, User, Heart, ShoppingCart } from "lucide-react"
+import { Home, Grid3X3, Store, BadgePercent, User, ShoppingCart } from "lucide-react"
 import { Button } from "@/shared/ui/shadcn/button"
 import { useCart } from "@/entities/cart"
 
 const NAV_ITEMS = [
   { icon: Home, label: "Главная", href: "/" },
-  { icon: Grid3X3, label: "Каталог", href: "/products" },
-  { icon: User, label: "Профиль", href: "/sign-in" },
-  { icon: Heart, label: "Избранное", href: "/wishlist" },
+  { icon: Grid3X3, label: "Каталог", href: "/catalog" },
+  { icon: Store, label: "Магазины", href: "/stores" },
+  { icon: BadgePercent, label: "Акции", href: "/promotions" },
+  { icon: User, label: "Профиль", href: "/profile" },
   { icon: ShoppingCart, label: "Корзина", href: "/cart", withBadge: true },
 ] as const
 

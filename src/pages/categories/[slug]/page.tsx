@@ -15,10 +15,14 @@ import type { ProductFilters } from "@/shared/types/filters"
 
 export default function CategoryPage() {
   const params = useParams()
-  const categorySlug = params.slug as string
+  const slugParam = params.slug
+  const slugSegments = Array.isArray(slugParam) ? slugParam : slugParam ? [slugParam] : []
+  const categorySlug = slugSegments[slugSegments.length - 1] ?? ""
 
   const category = mockCategories.find((c) => c.slug === categorySlug)
-  const [filters, setFilters] = useState<ProductFilters>({ category: categorySlug })
+  const [filters, setFilters] = useState<ProductFilters>(
+    categorySlug ? { category: categorySlug } : {},
+  )
   const [currentPage, setCurrentPage] = useState(1)
   const itemsPerPage = 12
 
@@ -87,27 +91,43 @@ export default function CategoryPage() {
     setCurrentPage(1)
   }
 
-  if (!category) {
+  const formatSegment = (segment: string) =>
+    segment
+      .split("-")
+      .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+      .join(" ")
+
+  const breadcrumbs = [
+    { label: "Каталог", href: "/catalog" },
+    ...slugSegments.map((segment, index) => {
+      const href = `/catalog/${slugSegments.slice(0, index + 1).join("/")}`
+      const label =
+        index === slugSegments.length - 1
+          ? category?.name ?? formatSegment(segment)
+          : formatSegment(segment)
+
+      return index === slugSegments.length - 1 ? { label } : { label, href }
+    }),
+  ]
+
+  const pageTitle = category?.name ?? (categorySlug ? formatSegment(categorySlug) : "Категория")
+
+  if (!categorySlug) {
     return (
       <PageLayout
         title="Каталог"
-        breadcrumbs={[{ label: "Категории", href: "/categories" }, { label: "Не найдено" }]}
+        breadcrumbs={[{ label: "Каталог", href: "/catalog" }, { label: "Категория" }]}
       >
         <div className="text-center">
-          <h1 className="mb-4 text-2xl font-bold text-foreground">Категория не найдена</h1>
-          <p className="text-muted-foreground">Запрашиваемая категория не существует.</p>
+          <h1 className="mb-4 text-2xl font-bold text-foreground">Категория не выбрана</h1>
+          <p className="text-muted-foreground">Выберите категорию в каталоге, чтобы просмотреть товары.</p>
         </div>
       </PageLayout>
     )
   }
 
-  const breadcrumbs = [
-    { label: "Категории", href: "/categories" },
-    { label: category.name },
-  ]
-
   return (
-    <PageLayout title={category.name} breadcrumbs={breadcrumbs}>
+    <PageLayout title={pageTitle} breadcrumbs={breadcrumbs}>
       <div className="flex flex-col gap-8 lg:flex-row">
         <aside className="hidden w-80 flex-shrink-0 lg:block">
           <SearchFilters
@@ -120,7 +140,7 @@ export default function CategoryPage() {
         <div className="flex-1 space-y-6">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <h1 className="text-2xl font-bold text-foreground md:text-3xl">{category.name}</h1>
+              <h1 className="text-2xl font-bold text-foreground md:text-3xl">{pageTitle}</h1>
               <p className="text-muted-foreground">{filteredProducts.length} товаров в категории</p>
             </div>
 

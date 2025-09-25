@@ -23,8 +23,8 @@ export function SearchFilters({ filters, onFiltersChange, onClearFilters }: Sear
 
   const categories = [
     { id: "electronics", name: "Электроника", count: 1542 },
-    { id: "fashion", name: "Мода", count: 893 },
-    { id: "home", name: "Дом и сад", count: 675 },
+    { id: "clothing", name: "Одежда", count: 893 },
+    { id: "home-garden", name: "Дом и сад", count: 675 },
     { id: "sports", name: "Спорт", count: 432 },
     { id: "beauty", name: "Красота", count: 389 },
     { id: "automotive", name: "Автотовары", count: 215 },
