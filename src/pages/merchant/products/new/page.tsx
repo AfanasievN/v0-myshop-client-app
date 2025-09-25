@@ -110,8 +110,8 @@ export default function NewProductPage() {
                     </SelectTrigger>
                     <SelectContent>
                       <SelectItem value="electronics">Электроника</SelectItem>
-                      <SelectItem value="fashion">Мода</SelectItem>
-                      <SelectItem value="home">Дом и сад</SelectItem>
+                      <SelectItem value="clothing">Одежда</SelectItem>
+                      <SelectItem value="home-garden">Дом и сад</SelectItem>
                       <SelectItem value="sports">Спорт</SelectItem>
                       <SelectItem value="beauty">Красота</SelectItem>
                     </SelectContent>

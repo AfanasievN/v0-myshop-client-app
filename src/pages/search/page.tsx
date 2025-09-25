@@ -184,7 +184,7 @@ export default function SearchPage() {
               />
             ) : searchQuery && paginatedProducts.length === 0 ? (
               <div className="py-12 text-center">
-                <p className="mb-4 text-lg text-muted-foreground">По запросу "{searchQuery}" ничего не найдено</p>
+                <p className="mb-4 text-lg text-muted-foreground">По запросу &laquo;{searchQuery}&raquo; ничего не найдено</p>
                 <Button variant="outline" onClick={handleClearFilters}>
                   Очистить фильтры
                 </Button>

@@ -37,8 +37,8 @@ export default function MerchantProductsPage() {
   const getCategoryName = (category: string) => {
     const categories: Record<string, string> = {
       electronics: "Электроника",
-      fashion: "Мода",
-      home: "Дом и сад",
+      clothing: "Одежда",
+      "home-garden": "Дом и сад",
       sports: "Спорт",
       beauty: "Красота",
     }
@@ -127,8 +127,8 @@ export default function MerchantProductsPage() {
               <SelectContent>
                 <SelectItem value="all">Все категории</SelectItem>
                 <SelectItem value="electronics">Электроника</SelectItem>
-                <SelectItem value="fashion">Мода</SelectItem>
-                <SelectItem value="home">Дом и сад</SelectItem>
+                <SelectItem value="clothing">Одежда</SelectItem>
+                <SelectItem value="home-garden">Дом и сад</SelectItem>
                 <SelectItem value="sports">Спорт</SelectItem>
                 <SelectItem value="beauty">Красота</SelectItem>
               </SelectContent>

@@ -6,5 +6,6 @@ type Selector<T> = (state: AuthStore) => T
 export function useAuth(): AuthStore
 export function useAuth<T>(selector: Selector<T>): T
 export function useAuth<T>(selector?: Selector<T>) {
-  return selector ? useAuthStore(selector) : useAuthStore((state) => state)
+  const storeSelector = selector ?? (((state) => state) as Selector<T>)
+  return useAuthStore(storeSelector)
 }

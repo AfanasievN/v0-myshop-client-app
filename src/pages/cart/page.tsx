@@ -27,7 +27,7 @@ export default function CartPage() {
             <p className="text-muted-foreground">Добавьте товары, чтобы начать покупки</p>
           </div>
           <Button asChild size="lg">
-            <Link href="/products">
+            <Link href="/catalog">
               <ArrowLeft className="mr-2 h-4 w-4" />
               Перейти к покупкам
             </Link>
@@ -163,7 +163,7 @@ export default function CartPage() {
                 </div>
 
                 <Button asChild className="w-full" size="lg">
-                  <Link href="/checkout">Оформить заказ</Link>
+                  <Link href="/cart/checkout">Оформить заказ</Link>
                 </Button>
               </CardContent>
             </Card>

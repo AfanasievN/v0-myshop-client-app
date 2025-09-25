@@ -1,3 +1,5 @@
+import Link from "next/link"
+
 import { Logo } from "@/shared/ui/logo"
 
 export function Footer() {
@@ -16,36 +18,36 @@ export function Footer() {
             <h3 className="text-title font-semibold text-foreground">Категории</h3>
             <ul className="space-y-2">
               <li>
-                <a
-                  href="/electronics"
+                <Link
+                  href="/catalog/electronics"
                   className="text-caption text-muted-foreground transition-colors hover:text-brand-lime"
                 >
                   Электроника
-                </a>
+                </Link>
               </li>
               <li>
-                <a
-                  href="/fashion"
+                <Link
+                  href="/catalog/clothing"
                   className="text-caption text-muted-foreground transition-colors hover:text-brand-lime"
                 >
-                  Мода
-                </a>
+                  Одежда
+                </Link>
               </li>
               <li>
-                <a
-                  href="/home"
+                <Link
+                  href="/catalog/home-garden"
                   className="text-caption text-muted-foreground transition-colors hover:text-brand-lime"
                 >
                   Дом и сад
-                </a>
+                </Link>
               </li>
               <li>
-                <a
-                  href="/sports"
+                <Link
+                  href="/catalog/sports"
                   className="text-caption text-muted-foreground transition-colors hover:text-brand-lime"
                 >
                   Спорт
-                </a>
+                </Link>
               </li>
             </ul>
           </div>
@@ -54,33 +56,36 @@ export function Footer() {
             <h3 className="text-title font-semibold text-foreground">Поддержка</h3>
             <ul className="space-y-2">
               <li>
-                <a href="/help" className="text-caption text-muted-foreground transition-colors hover:text-brand-orange">
-                  Помощь
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/delivery"
+                <Link
+                  href="/help"
                   className="text-caption text-muted-foreground transition-colors hover:text-brand-orange"
                 >
-                  Доставка
-                </a>
+                  Помощь
+                </Link>
               </li>
               <li>
-                <a
-                  href="/returns"
+                <Link
+                  href="/delivery-payment"
+                  className="text-caption text-muted-foreground transition-colors hover:text-brand-orange"
+                >
+                  Доставка и оплата
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/return-policy"
                   className="text-caption text-muted-foreground transition-colors hover:text-brand-orange"
                 >
                   Возвраты
-                </a>
+                </Link>
               </li>
               <li>
-                <a
-                  href="/contact"
+                <Link
+                  href="/contacts"
                   className="text-caption text-muted-foreground transition-colors hover:text-brand-orange"
                 >
                   Контакты
-                </a>
+                </Link>
               </li>
             </ul>
           </div>
@@ -89,36 +94,36 @@ export function Footer() {
             <h3 className="text-title font-semibold text-foreground">Аккаунт</h3>
             <ul className="space-y-2">
               <li>
-                <a
+                <Link
                   href="/profile"
                   className="text-caption text-muted-foreground transition-colors hover:text-brand-fuchsia"
                 >
                   Мой профиль
-                </a>
+                </Link>
               </li>
               <li>
-                <a
-                  href="/orders"
+                <Link
+                  href="/profile/orders"
                   className="text-caption text-muted-foreground transition-colors hover:text-brand-fuchsia"
                 >
                   Заказы
-                </a>
+                </Link>
               </li>
               <li>
-                <a
-                  href="/wishlist"
+                <Link
+                  href="/profile/favorites"
                   className="text-caption text-muted-foreground transition-colors hover:text-brand-fuchsia"
                 >
                   Избранное
-                </a>
+                </Link>
               </li>
               <li>
-                <a
+                <Link
                   href="/merchant"
                   className="text-caption text-muted-foreground transition-colors hover:text-brand-fuchsia"
                 >
                   Для продавцов
-                </a>
+                </Link>
               </li>
             </ul>
           </div>
