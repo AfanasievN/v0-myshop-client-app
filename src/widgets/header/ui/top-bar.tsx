@@ -2,18 +2,18 @@
 
 import { Fragment } from "react"
 import Link from "next/link"
+import { ChevronDown } from "lucide-react"
 
 const leftLinks = [
-  { label: "Работаю", status: "online" as const },
-  { href: "/wholesale", label: "Опт" },
-  { href: "/app", label: "Мобильное приложение" },
+  { label: "Romănâ", type: "language" as const },
+  { href: "/cities/chisinau", label: "Кишинёв" },
 ]
 
 const rightLinks = [
   { href: "/promotions", label: "Акции" },
-  { href: "/wholesale", label: "Опт" },
+  { href: "/about", label: "О нас" },
   { href: "/delivery-payment", label: "Доставка и оплата" },
-  { href: "/profile", label: "Личный кабинет" },
+  { href: "/returns", label: "Лёгкий возврат" },
 ]
 
 export function TopBar() {
@@ -25,18 +25,23 @@ export function TopBar() {
             <Fragment key={link.label}>
               {index !== 0 && <Divider />}
 
-              {link.href ? (
+              {link.type === "language" ? (
+                <button
+                  type="button"
+                  className="inline-flex items-center gap-2 border-0 bg-transparent p-0 font-medium text-brand-night transition-colors hover:text-brand-night/70"
+                  aria-haspopup="listbox"
+                  aria-expanded="false"
+                >
+                  {link.label}
+                  <ChevronDown className="h-3 w-3" aria-hidden />
+                </button>
+              ) : (
                 <Link
                   href={link.href}
                   className="transition-colors hover:text-brand-night/70"
                 >
                   {link.label}
                 </Link>
-              ) : (
-                <span className="flex items-center gap-3 text-brand-night">
-                  <StatusDot status={link.status} />
-                  {link.label}
-                </span>
               )}
             </Fragment>
           ))}
@@ -63,16 +68,4 @@ export function TopBar() {
 
 function Divider() {
   return <span className="mx-6 h-[14px] w-px bg-brand-night/20" aria-hidden />
-}
-
-function StatusDot({ status }: { status?: "online" }) {
-  if (status === "online") {
-    return (
-      <span className="inline-flex h-2 w-2 items-center justify-center" aria-hidden>
-        <span className="h-2 w-2 rounded-full bg-brand-fuchsia" />
-      </span>
-    )
-  }
-
-  return null
 }
