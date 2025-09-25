@@ -3,11 +3,11 @@
 import Link from "next/link"
 import { ShoppingCart, Plus, Minus, X, ArrowLeft } from "lucide-react"
 
-import { PageLayout } from "@/shared/ui/layout/page-layout"
+import { PageLayout } from "@/widgets/layout/page-layout"
 import { Button } from "@/shared/ui/shadcn/button"
 import { Card, CardContent } from "@/shared/ui/shadcn/card"
 import { Badge } from "@/shared/ui/shadcn/badge"
-import { useCart } from "@/shared/hooks/useCart"
+import { useCart } from "@/entities/cart"
 
 export default function CartPage() {
   const { items, totalItems, totalPrice, totalDiscount, updateQuantity, removeItem, clearCart } = useCart()

@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation"
 import { Button } from "@/shared/ui/shadcn/button"
 import { Sheet, SheetContent, SheetTrigger } from "@/shared/ui/shadcn/sheet"
 import { LayoutDashboard, Package, ShoppingCart, BarChart3, Settings, Menu, LogOut, Store } from "lucide-react"
-import { useAuth } from "@/shared/hooks/useAuth"
+import { useAuth } from "@/entities/user"
 
 const navigation = [
   {

@@ -28,7 +28,7 @@ shared/
 
 ### **1. TopBar (Верхняя панель)**
 ```typescript
-// shared/ui/header/TopBar.tsx
+// widgets/header/ui/top-bar.tsx
 import { Button } from "@/shared/ui/button"
 import { 
   DropdownMenu,
@@ -93,7 +93,7 @@ export function TopBar() {
 
 ### **2. Header (Основной заголовок)**
 ```typescript
-// shared/ui/header/Header.tsx
+// widgets/header/ui/header.tsx
 import { Button } from "@/shared/ui/button"
 import { Input } from "@/shared/ui/input"
 import { Badge } from "@/shared/ui/badge"
@@ -111,11 +111,11 @@ import {
   ShoppingCart,
   MapPin
 } from "lucide-react"
-import { useCartStore } from "@/entities/cart/store"
-import { useAuth } from "@/shared/hooks/useAuth"
+import { useCart } from "@/entities/cart"
+import { useAuth } from "@/entities/user"
 
 export function Header() {
-  const { items, totalItems } = useCartStore()
+  const { items, totalItems } = useCart()
   const { isAuthenticated, user } = useAuth()
 
   return (
@@ -373,7 +373,7 @@ export function Footer() {
 
 ### **5. MobileHeader (Мобильная шапка)**
 ```typescript
-// shared/ui/header/MobileHeader.tsx
+// widgets/header/ui/mobile-header.tsx
 import { Button } from "@/shared/ui/button"
 import { 
   Menu, 
@@ -383,8 +383,8 @@ import {
   ShoppingCart,
   ArrowLeft
 } from "lucide-react"
-import { useCartStore } from "@/entities/cart/store"
-import { useAuth } from "@/shared/hooks/useAuth"
+import { useCart } from "@/entities/cart"
+import { useAuth } from "@/entities/user"
 
 interface MobileHeaderProps {
   title?: string
@@ -393,7 +393,7 @@ interface MobileHeaderProps {
 }
 
 export function MobileHeader({ title, showBack = false, onBack }: MobileHeaderProps) {
-  const { totalItems } = useCartStore()
+  const { totalItems } = useCart()
   const { isAuthenticated } = useAuth()
 
   return (
@@ -494,13 +494,13 @@ export function MobileNavigation() {
 
 ### **7. PageLayout (Основная раскладка страницы)**
 ```typescript
-// shared/ui/layout/PageLayout.tsx
-import { TopBar } from "@/shared/ui/header/TopBar"
-import { Header } from "@/shared/ui/header/Header"
-import { Footer } from "@/shared/ui/footer/Footer"
-import { Breadcrumbs } from "@/shared/ui/navigation/Breadcrumbs"
-import { MobileHeader } from "@/shared/ui/header/MobileHeader"
-import { MobileNavigation } from "@/shared/ui/navigation/MobileNavigation"
+// widgets/layout/page-layout.tsx
+import { TopBar } from "@/widgets/header/ui/top-bar"
+import { Header } from "@/widgets/header/ui/header"
+import { Footer } from "@/widgets/footer/ui/footer"
+import { Breadcrumbs } from "@/widgets/navigation/ui/breadcrumbs"
+import { MobileHeader } from "@/widgets/header/ui/mobile-header"
+import { MobileNavigation } from "@/widgets/navigation/ui/mobile-navigation"
 
 interface PageLayoutProps {
   children: React.ReactNode

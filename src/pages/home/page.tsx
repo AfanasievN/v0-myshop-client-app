@@ -1,8 +1,10 @@
-import { PageLayout } from "@/shared/ui/layout/page-layout"
+"use client"
+
+import { PageLayout } from "@/widgets/layout/page-layout"
 import { HeroSection } from "@/widgets/hero-section/ui/hero-section"
 import { ProductGrid } from "@/widgets/product-grid/ui/product-grid"
 import { CategoriesSection } from "@/widgets/categories-section/ui/categories-section"
-import { mockProducts, mockCategories } from "@/shared/data/mock-data"
+import { mockProducts, mockCategories } from "@/entities/product/mock/products"
 
 export default function HomePage() {
   const popularProducts = mockProducts.slice(0, 5)

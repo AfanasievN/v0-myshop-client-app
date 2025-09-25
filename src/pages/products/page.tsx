@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, useMemo } from "react"
-import { PageLayout } from "@/shared/ui/layout/page-layout"
+import { PageLayout } from "@/widgets/layout/page-layout"
 import { ProductGrid } from "@/widgets/product-grid/ui/product-grid"
 import { SearchFilters } from "@/features/search/ui/search-filters"
 import { SortDropdown } from "@/features/search/ui/sort-dropdown"
@@ -9,7 +9,7 @@ import { Pagination } from "@/shared/ui/pagination"
 import { Button } from "@/shared/ui/shadcn/button"
 import { Sheet, SheetContent, SheetTrigger } from "@/shared/ui/shadcn/sheet"
 import { Filter, Grid, List } from "lucide-react"
-import { mockProducts } from "@/shared/data/mock-data"
+import { mockProducts } from "@/entities/product/mock/products"
 import type { ProductFilters } from "@/shared/types/filters"
 
 export default function ProductsPage() {

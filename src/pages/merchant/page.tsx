@@ -4,8 +4,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/sha
 import { Badge } from "@/shared/ui/shadcn/badge"
 import { Button } from "@/shared/ui/shadcn/button"
 import { TrendingUp, Package, ShoppingCart, Star, Clock, Eye, ArrowUpRight } from "lucide-react"
-import { mockMerchantStats, mockOrders } from "@/shared/data/mock-orders"
-import { mockProducts } from "@/shared/data/mock-data"
+import { mockMerchantStats, mockOrders } from "@/entities/order/mock/orders"
+import { mockProducts } from "@/entities/product/mock/products"
 import Link from "next/link"
 
 export default function MerchantDashboard() {

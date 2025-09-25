@@ -9,7 +9,7 @@ import { Label } from "@/shared/ui/shadcn/label"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/shared/ui/shadcn/card"
 import { Alert, AlertDescription } from "@/shared/ui/shadcn/alert"
 import { Eye, EyeOff, Loader2 } from "lucide-react"
-import { useAuth } from "@/shared/hooks/useAuth"
+import { useAuth } from "@/entities/user"
 import Link from "next/link"
 
 interface LoginFormProps {

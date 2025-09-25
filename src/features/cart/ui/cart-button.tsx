@@ -4,7 +4,7 @@ import { Button } from "@/shared/ui/shadcn/button"
 import { Badge } from "@/shared/ui/shadcn/badge"
 import { ShoppingCart } from "lucide-react"
 import { CartSidebar } from "@/widgets/cart-sidebar/ui/cart-sidebar"
-import { useCart } from "@/shared/hooks/useCart"
+import { useCart } from "@/entities/cart"
 
 export function CartButton() {
   const totalItems = useCart((state) => state.totalItems)

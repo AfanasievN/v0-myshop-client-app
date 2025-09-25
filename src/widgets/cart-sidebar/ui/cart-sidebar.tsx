@@ -7,7 +7,7 @@ import { Button } from "@/shared/ui/shadcn/button"
 import { Badge } from "@/shared/ui/shadcn/badge"
 import { ScrollArea } from "@/shared/ui/shadcn/scroll-area"
 import { ShoppingCart, Plus, Minus, X } from "lucide-react"
-import { useCart } from "@/shared/hooks/useCart"
+import { useCart } from "@/entities/cart"
 import Link from "next/link"
 
 interface CartSidebarProps {

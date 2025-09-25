@@ -24,7 +24,7 @@
 
 #### **TopBar (Верхняя панель)**
 ```typescript
-import { TopBar } from "@/shared/ui/header/TopBar"
+import { TopBar } from "@/widgets/header/ui/top-bar"
 
 // Использование
 <TopBar />
@@ -43,7 +43,7 @@ import { TopBar } from "@/shared/ui/header/TopBar"
 
 #### **Header (Основной заголовок)**
 ```typescript
-import { Header } from "@/shared/ui/header/Header"
+import { Header } from "@/widgets/header/ui/header"
 
 // Использование
 <Header />
@@ -54,7 +54,7 @@ import { Header } from "@/shared/ui/header/Header"
 
 #### **Breadcrumbs (Хлебные крошки)**
 ```typescript
-import { Breadcrumbs } from "@/shared/ui/navigation/Breadcrumbs"
+import { Breadcrumbs } from "@/widgets/navigation/ui/breadcrumbs"
 
 // Использование
 <Breadcrumbs items={[
@@ -78,7 +78,7 @@ import { Breadcrumbs } from "@/shared/ui/navigation/Breadcrumbs"
 
 #### **Footer (Основной подвал)**
 ```typescript
-import { Footer } from "@/shared/ui/footer/Footer"
+import { Footer } from "@/widgets/footer/ui/footer"
 
 // Использование
 <Footer />
@@ -91,7 +91,7 @@ import { Footer } from "@/shared/ui/footer/Footer"
 
 #### **MobileHeader (Мобильная шапка)**
 ```typescript
-import { MobileHeader } from "@/shared/ui/header/MobileHeader"
+import { MobileHeader } from "@/widgets/header/ui/mobile-header"
 
 // Использование
 <MobileHeader 
@@ -103,7 +103,7 @@ import { MobileHeader } from "@/shared/ui/header/MobileHeader"
 
 #### **MobileNavigation (Мобильная навигация)**
 ```typescript
-import { MobileNavigation } from "@/shared/ui/navigation/MobileNavigation"
+import { MobileNavigation } from "@/widgets/navigation/ui/mobile-navigation"
 
 // Использование
 <MobileNavigation />
@@ -116,7 +116,7 @@ import { MobileNavigation } from "@/shared/ui/navigation/MobileNavigation"
 
 #### **PageLayout (Основная раскладка страницы)**
 ```typescript
-import { PageLayout } from "@/shared/ui/layout/PageLayout"
+import { PageLayout } from "@/widgets/layout/page-layout"
 
 // Использование
 <PageLayout
@@ -139,7 +139,7 @@ import { PageLayout } from "@/shared/ui/layout/PageLayout"
 
 ### **useAuth (Аутентификация)**
 ```typescript
-import { useAuth } from "@/shared/hooks/useAuth"
+import { useAuth } from "@/entities/user"
 
 // Использование
 const { isAuthenticated, user, signOut } = useAuth()
@@ -147,7 +147,7 @@ const { isAuthenticated, user, signOut } = useAuth()
 
 ### **useCart (Корзина)**
 ```typescript
-import { useCart } from "@/shared/hooks/useCart"
+import { useCart } from "@/entities/cart"
 
 // Использование
 const { items, totalItems, totalPrice, addToCart, removeFromCart } = useCart()

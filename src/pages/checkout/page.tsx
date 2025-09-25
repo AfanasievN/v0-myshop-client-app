@@ -7,14 +7,14 @@ import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { ArrowLeft, CreditCard, Truck, MapPin } from "lucide-react"
 
-import { PageLayout } from "@/shared/ui/layout/page-layout"
+import { PageLayout } from "@/widgets/layout/page-layout"
 import { Button } from "@/shared/ui/shadcn/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/shared/ui/shadcn/card"
 import { Input } from "@/shared/ui/shadcn/input"
 import { Label } from "@/shared/ui/shadcn/label"
 import { RadioGroup, RadioGroupItem } from "@/shared/ui/shadcn/radio-group"
 import { Separator } from "@/shared/ui/shadcn/separator"
-import { useCart } from "@/shared/hooks/useCart"
+import { useCart } from "@/entities/cart"
 import type { ShippingAddress, PaymentMethod } from "@/shared/types/cart"
 
 export default function CheckoutPage() {

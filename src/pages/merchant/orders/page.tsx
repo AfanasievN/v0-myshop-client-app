@@ -8,7 +8,7 @@ import { Badge } from "@/shared/ui/shadcn/badge"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/shared/ui/shadcn/select"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/shared/ui/shadcn/dropdown-menu"
 import { Search, MoreHorizontal, Eye, Package, Truck, CheckCircle, XCircle } from "lucide-react"
-import { mockOrders } from "@/shared/data/mock-orders"
+import { mockOrders } from "@/entities/order/mock/orders"
 
 export default function MerchantOrdersPage() {
   const [searchQuery, setSearchQuery] = useState("")

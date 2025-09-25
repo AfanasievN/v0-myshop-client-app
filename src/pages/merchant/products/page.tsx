@@ -8,7 +8,7 @@ import { Badge } from "@/shared/ui/shadcn/badge"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/shared/ui/shadcn/select"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/shared/ui/shadcn/dropdown-menu"
 import { Plus, Search, MoreHorizontal, Edit, Trash2, Eye, Package } from "lucide-react"
-import { mockProducts } from "@/shared/data/mock-data"
+import { mockProducts } from "@/entities/product/mock/products"
 import Link from "next/link"
 
 export default function MerchantProductsPage() {

@@ -2,7 +2,7 @@
 
 import { Button } from "@/shared/ui/shadcn/button"
 import { ShoppingCart, Plus, Minus } from "lucide-react"
-import { useCart } from "@/shared/hooks/useCart"
+import { useCart } from "@/entities/cart"
 import type { Product } from "@/shared/types/product"
 
 interface AddToCartButtonProps {

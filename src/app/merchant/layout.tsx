@@ -4,7 +4,7 @@ import type React from "react"
 
 import { useEffect } from "react"
 import { useRouter } from "next/navigation"
-import { useAuth } from "@/shared/hooks/useAuth"
+import { useAuth } from "@/entities/user"
 import { MerchantHeader } from "@/widgets/merchant-header/ui/merchant-header"
 
 export default function MerchantLayout({

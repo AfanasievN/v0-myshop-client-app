@@ -10,7 +10,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/sha
 import { Alert, AlertDescription } from "@/shared/ui/shadcn/alert"
 import { RadioGroup, RadioGroupItem } from "@/shared/ui/shadcn/radio-group"
 import { Eye, EyeOff, Loader2 } from "lucide-react"
-import { useAuth } from "@/shared/hooks/useAuth"
+import { useAuth } from "@/entities/user"
 import Link from "next/link"
 
 interface RegisterFormProps {

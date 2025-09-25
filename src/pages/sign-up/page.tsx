@@ -3,7 +3,7 @@
 import { useEffect } from "react"
 import { useRouter } from "next/navigation"
 import { RegisterForm } from "@/features/auth/ui/register-form"
-import { useAuth } from "@/shared/hooks/useAuth"
+import { useAuth } from "@/entities/user"
 
 export default function SignUpPage() {
   const router = useRouter()
