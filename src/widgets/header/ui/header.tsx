@@ -1,32 +1,26 @@
 "use client"
 
 import Link from "next/link"
-import { Menu, Heart, Scale, User, Headphones } from "lucide-react"
+import { Menu, Heart, Scale, User } from "lucide-react"
 
+import { useCart } from "@/entities/cart"
 import { Button } from "@/shared/ui/shadcn/button"
 import { Logo } from "@/shared/ui/logo"
 import { SearchBar } from "@/shared/ui/search-bar"
 import { CartButton } from "@/features/cart/ui/cart-button"
 
-const secondaryLinks = [
-  { href: "/stores", label: "Магазины" },
-  { href: "/promotions", label: "Акции" },
-  { href: "/delivery-payment", label: "Доставка и оплата" },
-  { href: "/help", label: "Помощь" },
-]
-
 export function Header() {
   return (
-    <header className="sticky top-0 z-40 hidden w-full flex-col border-b border-brand-lime-dark bg-brand-lime text-brand-night shadow-sm lg:flex">
-      <div className="border-b border-brand-lime-dark/60">
-        <div className="container mx-auto flex flex-col gap-4 px-4 py-4">
-          <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-            <div className="flex flex-1 items-center gap-3">
-              <Logo variant="light" />
+    <header className="sticky top-0 z-40 hidden w-full flex-col bg-brand-lime text-brand-night shadow-md lg:flex">
+      <div className="container mx-auto flex flex-col gap-6 px-4 py-5">
+        <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex flex-col gap-4 text-brand-night">
+            <div className="flex items-center gap-4">
+              <Logo variant="light" className="text-[26px]" />
 
               <Button
                 asChild
-                className="hidden h-12 items-center gap-2 rounded-full bg-brand-orange px-6 text-button font-semibold text-basic-white shadow-sm hover:bg-brand-orange/90 md:inline-flex"
+                className="hidden h-12 min-w-[160px] items-center gap-3 rounded-full bg-brand-orange px-7 text-button font-semibold text-basic-white shadow-sm transition-colors hover:bg-brand-orange/90 md:inline-flex"
               >
                 <Link href="/catalog">
                   <Menu className="h-5 w-5" />
@@ -35,44 +29,33 @@ export function Header() {
               </Button>
             </div>
 
-            <SearchBar
-              className="mx-0 w-full md:max-w-2xl"
-              inputClassName="h-12 rounded-full border-transparent bg-basic-white text-brand-night shadow-sm"
-              buttonClassName="bg-brand-orange px-6 text-basic-white hover:bg-brand-orange/90"
-            />
-
-            <div className="flex flex-1 items-center justify-end gap-2">
-              <HeaderIconButton href="/profile/favorites" label="Избранное">
-                <Heart className="h-5 w-5" />
-              </HeaderIconButton>
-
-              <HeaderIconButton href="/compare" label="Сравнение">
-                <Scale className="h-5 w-5" />
-              </HeaderIconButton>
-
-              <CartButton
-                className="h-12 w-12 rounded-full bg-basic-white/80 text-brand-night shadow-sm transition-colors hover:bg-basic-white"
-              />
-
-              <HeaderIconButton href="/profile" label="Профиль">
-                <User className="h-5 w-5" />
-              </HeaderIconButton>
-            </div>
+            <span className="pl-1 text-xs uppercase tracking-[0.28em] text-brand-night/70">
+              онлайн магазин
+            </span>
           </div>
 
-          <div className="hidden items-center justify-between text-sm font-medium text-brand-night/90 md:flex">
-            <nav className="flex items-center gap-6">
-              {secondaryLinks.map((link) => (
-                <Link key={link.href} href={link.href} className="transition-colors hover:text-brand-night">
-                  {link.label}
-                </Link>
-              ))}
-            </nav>
+          <SearchBar
+            placeholder="Ищу где купить..."
+            className="w-full lg:max-w-3xl"
+            inputClassName="h-12 rounded-full border-transparent bg-basic-white text-brand-night shadow-sm"
+            buttonClassName="bg-brand-orange px-7 text-basic-white hover:bg-brand-orange/90"
+          />
 
-            <Link href="/support" className="flex items-center gap-2 rounded-full bg-basic-white/60 px-4 py-2 text-xs font-semibold uppercase tracking-wide text-brand-night shadow-sm transition-colors hover:bg-basic-white">
-              <Headphones className="h-4 w-4" />
-              Поддержка 24/7
-            </Link>
+          <div className="flex flex-1 flex-wrap items-center justify-end gap-6 text-sm">
+            <HeaderCartAction />
+            <HeaderAction
+              href="/profile/favorites"
+              label="Избранное"
+              caption="0 товаров"
+            >
+              <Heart className="h-5 w-5" />
+            </HeaderAction>
+            <HeaderAction href="/compare" label="Сравнение" caption="0 товаров">
+              <Scale className="h-5 w-5" />
+            </HeaderAction>
+            <HeaderAction href="/profile" label="Профиль" caption="Войти">
+              <User className="h-5 w-5" />
+            </HeaderAction>
           </div>
         </div>
       </div>
@@ -80,24 +63,45 @@ export function Header() {
   )
 }
 
-interface HeaderIconButtonProps {
+function HeaderCartAction() {
+  const totalItems = useCart((state) => state.totalItems)
+
+  return (
+    <div className="flex items-center gap-3">
+      <CartButton
+        className="h-11 w-11 rounded-full bg-basic-white/90 text-brand-night shadow-sm transition-colors hover:bg-basic-white"
+        iconClassName="h-5 w-5"
+      />
+      <div className="flex flex-col leading-tight">
+        <span className="text-sm font-semibold text-brand-night">Мои покупки</span>
+        <span className="text-xs text-brand-night/70">
+          {totalItems > 0 ? `${totalItems} товаров` : "Корзина пуста"}
+        </span>
+      </div>
+    </div>
+  )
+}
+
+interface HeaderActionProps {
   href: string
   label: string
+  caption?: string
   children: React.ReactNode
 }
 
-function HeaderIconButton({ href, label, children }: HeaderIconButtonProps) {
+function HeaderAction({ href, label, caption, children }: HeaderActionProps) {
   return (
-    <Button
-      asChild
-      variant="ghost"
-      size="icon"
-      className="h-12 w-12 rounded-full bg-basic-white/80 text-brand-night shadow-sm transition-colors hover:bg-basic-white"
+    <Link
+      href={href}
+      className="group flex items-center gap-3 text-brand-night transition-colors hover:text-brand-night/80"
     >
-      <Link href={href} className="flex items-center justify-center">
+      <span className="flex h-11 w-11 items-center justify-center rounded-full bg-basic-white/90 text-brand-night shadow-sm transition-colors group-hover:bg-basic-white">
         {children}
-        <span className="sr-only">{label}</span>
-      </Link>
-    </Button>
+      </span>
+      <span className="flex flex-col leading-tight">
+        <span className="text-sm font-semibold">{label}</span>
+        {caption && <span className="text-xs text-brand-night/70">{caption}</span>}
+      </span>
+    </Link>
   )
 }
