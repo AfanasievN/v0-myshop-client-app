@@ -1,0 +1,347 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* MyShop Design System Colors */
+
+  /* Basic Colors */
+  --basic-white: #ffffff;
+  --basic-black: #000000;
+  --basic-red: #ff5151;
+  --basic-orange: #ff9232;
+  --basic-green: #27ae60;
+
+  /* Brand Colors */
+  --brand-lime: #d7df23;
+  --brand-lime-light: #eaf226;
+  --brand-lime-dark: #c1c91f;
+  --brand-lime-darker: #737800;
+  --brand-orange: #ff6700;
+  --brand-fuchsia: #ff0074;
+  --brand-night: #262626;
+
+  /* Grayscale */
+  --gray-blocks: #f8f8f8;
+  --gray-stroke: #efefef;
+  --gray-background: #cfcfcf;
+  --gray-banner: #c4c4c4;
+  --gray-text: #828282;
+
+  /* Additional Colors */
+  --additional-light-blue: #a0c5ca;
+  --additional-yellow: #fff500;
+  --additional-peach: #ffa364;
+  --additional-burghundy: #ba0055;
+  --additional-plum: #662d91;
+  --additional-purple: #8800ff;
+
+  /* Semantic Design Tokens */
+  --background: var(--basic-white);
+  --foreground: var(--brand-night);
+  --card: var(--basic-white);
+  --card-foreground: var(--brand-night);
+  --popover: var(--basic-white);
+  --popover-foreground: var(--brand-night);
+  --primary: var(--brand-lime);
+  --primary-foreground: var(--brand-night);
+  --secondary: var(--brand-orange);
+  --secondary-foreground: var(--basic-white);
+  --tertiary: var(--brand-fuchsia);
+  --tertiary-foreground: var(--basic-white);
+  --muted: var(--gray-blocks);
+  --muted-foreground: var(--gray-text);
+  --accent: var(--brand-fuchsia);
+  --accent-foreground: var(--basic-white);
+  --destructive: var(--basic-red);
+  --destructive-foreground: var(--basic-white);
+  --border: var(--gray-stroke);
+  --input: var(--gray-stroke);
+  --ring: var(--brand-lime);
+  --success: var(--basic-green);
+  --success-foreground: var(--basic-white);
+  --warning: var(--basic-orange);
+  --warning-foreground: var(--basic-white);
+  --info: var(--additional-light-blue);
+  --info-foreground: var(--basic-white);
+
+  /* Chart Colors */
+  --chart-1: var(--brand-lime);
+  --chart-2: var(--brand-orange);
+  --chart-3: var(--brand-fuchsia);
+  --chart-4: var(--additional-plum);
+  --chart-5: var(--additional-peach);
+
+  /* Radius */
+  --radius: 0.75rem;
+
+  /* Sidebar */
+  --sidebar: var(--basic-white);
+  --sidebar-foreground: var(--brand-night);
+  --sidebar-primary: var(--brand-lime);
+  --sidebar-primary-foreground: var(--brand-night);
+  --sidebar-accent: var(--gray-blocks);
+  --sidebar-accent-foreground: var(--brand-night);
+  --sidebar-border: var(--gray-stroke);
+  --sidebar-ring: var(--brand-lime);
+}
+
+.dark {
+  /* Dark mode overrides - keeping light theme as primary for MyShop */
+  --background: var(--brand-night);
+  --foreground: var(--basic-white);
+  --card: #1a1a1a;
+  --card-foreground: var(--basic-white);
+  --popover: #1a1a1a;
+  --popover-foreground: var(--basic-white);
+  --muted: #333333;
+  --muted-foreground: var(--gray-background);
+  --accent: var(--brand-fuchsia);
+  --accent-foreground: var(--basic-white);
+  --border: #333333;
+  --input: #333333;
+  --sidebar: var(--brand-night);
+  --sidebar-foreground: var(--basic-white);
+  --sidebar-accent: #333333;
+  --sidebar-accent-foreground: var(--basic-white);
+  --sidebar-border: #333333;
+}
+
+@theme inline {
+  /* Font Configuration */
+  --font-display: var(--font-gt-eesti);
+  --font-body: var(--font-gt-eesti);
+  --font-sans: var(--font-gt-eesti);
+  --font-mono: var(--font-geist-mono);
+
+  /* Color Tokens */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-tertiary: var(--tertiary);
+  --color-tertiary-foreground: var(--tertiary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Brand Colors */
+  --color-brand-lime: var(--brand-lime);
+  --color-brand-lime-light: var(--brand-lime-light);
+  --color-brand-lime-dark: var(--brand-lime-dark);
+  --color-brand-lime-darker: var(--brand-lime-darker);
+  --color-brand-orange: var(--brand-orange);
+  --color-brand-fuchsia: var(--brand-fuchsia);
+  --color-brand-night: var(--brand-night);
+
+  /* Basic Colors */
+  --color-basic-white: var(--basic-white);
+  --color-basic-black: var(--basic-black);
+  --color-basic-red: var(--basic-red);
+  --color-basic-orange: var(--basic-orange);
+  --color-basic-green: var(--basic-green);
+
+  /* Grayscale */
+  --color-gray-blocks: var(--gray-blocks);
+  --color-gray-stroke: var(--gray-stroke);
+  --color-gray-background: var(--gray-background);
+  --color-gray-banner: var(--gray-banner);
+  --color-gray-text: var(--gray-text);
+
+  /* Additional Colors */
+  --color-additional-light-blue: var(--additional-light-blue);
+  --color-additional-yellow: var(--additional-yellow);
+  --color-additional-peach: var(--additional-peach);
+  --color-additional-burghundy: var(--additional-burghundy);
+  --color-additional-plum: var(--additional-plum);
+  --color-additional-purple: var(--additional-purple);
+
+  /* Chart Colors */
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  /* Radius */
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  /* Sidebar */
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Typography Scale */
+  --font-size-hero: 60px;
+  --font-size-header-1: 36px;
+  --font-size-header-2: 24px;
+  --font-size-subtitle: 24px;
+  --font-size-title: 18px;
+  --font-size-text-main: 16px;
+  --font-size-text-uppercase: 16px;
+  --font-size-text-body: 16px;
+  --font-size-button: 16px;
+  --font-size-badge: 12px;
+  --font-size-caption: 14px;
+  --font-size-caption-crossed: 14px;
+  --font-size-link: 16px;
+  --font-size-link-small: 14px;
+
+  /* Line Heights */
+  --line-height-hero: 1.16em;
+  --line-height-header-1: 1.16em;
+  --line-height-header-2: 1.16em;
+  --line-height-subtitle: 1.16em;
+  --line-height-title: 1.16em;
+  --line-height-text-main: 1.25em;
+  --line-height-text-uppercase: 1.5em;
+  --line-height-text-body: 1.125em;
+  --line-height-button: 1.16em;
+  --line-height-badge: 1.33em;
+  --line-height-caption: 1.29em;
+  --line-height-caption-crossed: 1.14em;
+  --line-height-link: 1.16em;
+  --line-height-link-small: 1.29em;
+
+  /* Font Weights */
+  --font-weight-light: 300;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold: 700;
+
+  /* Spacing Scale */
+  --spacing-xxs: 4px;
+  --spacing-xs: 8px;
+  --spacing-s: 16px;
+  --spacing-m: 24px;
+  --spacing-l: 32px;
+  --spacing-xl: 40px;
+  --spacing-xxl: 48px;
+  --spacing-xxxl: 64px;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground font-display antialiased;
+  }
+
+  /* Typography Classes */
+  .text-hero {
+    font-size: var(--font-size-hero);
+    line-height: var(--line-height-hero);
+    font-weight: var(--font-weight-medium);
+  }
+
+  .text-header-1 {
+    font-size: var(--font-size-header-1);
+    line-height: var(--line-height-header-1);
+    font-weight: var(--font-weight-bold);
+  }
+
+  .text-header-2 {
+    font-size: var(--font-size-header-2);
+    line-height: var(--line-height-header-2);
+    font-weight: var(--font-weight-medium);
+  }
+
+  .text-subtitle {
+    font-size: var(--font-size-subtitle);
+    line-height: var(--line-height-subtitle);
+    font-weight: var(--font-weight-light);
+  }
+
+  .text-title {
+    font-size: var(--font-size-title);
+    line-height: var(--line-height-title);
+    font-weight: var(--font-weight-medium);
+  }
+
+  .text-main {
+    font-size: var(--font-size-text-main);
+    line-height: var(--line-height-text-main);
+    font-weight: var(--font-weight-regular);
+  }
+
+  .text-body {
+    font-size: var(--font-size-text-body);
+    line-height: var(--line-height-text-body);
+    font-weight: var(--font-weight-light);
+  }
+
+  .text-button {
+    font-size: var(--font-size-button);
+    line-height: var(--line-height-button);
+    font-weight: var(--font-weight-medium);
+  }
+
+  .text-badge {
+    font-size: var(--font-size-badge);
+    line-height: var(--line-height-badge);
+    font-weight: var(--font-weight-regular);
+    text-transform: uppercase;
+  }
+
+  .text-caption {
+    font-size: var(--font-size-caption);
+    line-height: var(--line-height-caption);
+    font-weight: var(--font-weight-light);
+  }
+
+  .text-caption-crossed {
+    font-size: var(--font-size-caption-crossed);
+    line-height: var(--line-height-caption-crossed);
+    font-weight: var(--font-weight-light);
+    text-decoration: line-through;
+  }
+
+  .text-link {
+    font-size: var(--font-size-link);
+    line-height: var(--line-height-link);
+    font-weight: var(--font-weight-regular);
+    text-decoration: underline;
+  }
+
+  .text-link-small {
+    font-size: var(--font-size-link-small);
+    line-height: var(--line-height-link-small);
+    font-weight: var(--font-weight-light);
+    text-decoration: underline;
+  }
+
+  .text-uppercase {
+    font-size: var(--font-size-text-uppercase);
+    line-height: var(--line-height-text-uppercase);
+    font-weight: var(--font-weight-medium);
+    text-transform: uppercase;
+  }
+}
