@@ -1,7 +1,10 @@
 "use client"
 
-import { useState, useMemo } from "react"
-import { useParams } from "next/navigation"
+import { useMemo, useState } from "react"
+import { Filter } from "lucide-react"
+
+import { mockCategories, mockProducts } from "@/entities/product/mock/products"
+import type { ProductFilters } from "@/shared/types/filters"
 import { PageLayout } from "@/widgets/layout/page-layout"
 import { ProductGrid } from "@/widgets/product-grid/ui/product-grid"
 import { SearchFilters } from "@/features/search/ui/search-filters"
@@ -9,16 +12,19 @@ import { SortDropdown } from "@/features/search/ui/sort-dropdown"
 import { Pagination } from "@/shared/ui/pagination"
 import { Button } from "@/shared/ui/shadcn/button"
 import { Sheet, SheetContent, SheetTrigger } from "@/shared/ui/shadcn/sheet"
-import { Filter } from "lucide-react"
-import { mockProducts, mockCategories } from "@/entities/product/mock/products"
-import type { ProductFilters } from "@/shared/types/filters"
 
-export default function CategoryPage() {
-  const params = useParams()
-  const slugParam = params.slug
-  const slugSegments = Array.isArray(slugParam) ? slugParam : slugParam ? [slugParam] : []
-  const categorySlug = slugSegments[slugSegments.length - 1] ?? ""
+interface CategoryPageContentProps {
+  slugSegments: string[]
+}
 
+const formatSegment = (segment: string) =>
+  segment
+    .split("-")
+    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+    .join(" ")
+
+export function CategoryPageContent({ slugSegments }: CategoryPageContentProps) {
+  const categorySlug = slugSegments.at(-1) ?? ""
   const category = mockCategories.find((c) => c.slug === categorySlug)
   const [filters, setFilters] = useState<ProductFilters>(
     categorySlug ? { category: categorySlug } : {},
@@ -29,7 +35,6 @@ export default function CategoryPage() {
   const filteredProducts = useMemo(() => {
     let filtered = mockProducts.filter((product) => product.category === categorySlug)
 
-    // Apply additional filters
     if (filters.priceRange) {
       filtered = filtered.filter(
         (product) => product.price >= filters.priceRange!.min && product.price <= filters.priceRange!.max,
@@ -50,7 +55,6 @@ export default function CategoryPage() {
       )
     }
 
-    // Apply sorting
     switch (filters.sortBy) {
       case "price-asc":
         filtered.sort((a, b) => a.price - b.price)
@@ -91,11 +95,19 @@ export default function CategoryPage() {
     setCurrentPage(1)
   }
 
-  const formatSegment = (segment: string) =>
-    segment
-      .split("-")
-      .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
-      .join(" ")
+  if (!categorySlug) {
+    return (
+      <PageLayout
+        title="Каталог"
+        breadcrumbs={[{ label: "Каталог", href: "/catalog" }, { label: "Категория" }]}
+      >
+        <div className="text-center">
+          <h1 className="mb-4 text-2xl font-bold text-foreground">Категория не выбрана</h1>
+          <p className="text-muted-foreground">Выберите категорию в каталоге, чтобы просмотреть товары.</p>
+        </div>
+      </PageLayout>
+    )
+  }
 
   const breadcrumbs = [
     { label: "Каталог", href: "/catalog" },
@@ -110,21 +122,7 @@ export default function CategoryPage() {
     }),
   ]
 
-  const pageTitle = category?.name ?? (categorySlug ? formatSegment(categorySlug) : "Категория")
-
-  if (!categorySlug) {
-    return (
-      <PageLayout
-        title="Каталог"
-        breadcrumbs={[{ label: "Каталог", href: "/catalog" }, { label: "Категория" }]}
-      >
-        <div className="text-center">
-          <h1 className="mb-4 text-2xl font-bold text-foreground">Категория не выбрана</h1>
-          <p className="text-muted-foreground">Выберите категорию в каталоге, чтобы просмотреть товары.</p>
-        </div>
-      </PageLayout>
-    )
-  }
+  const pageTitle = category?.name ?? formatSegment(categorySlug)
 
   return (
     <PageLayout title={pageTitle} breadcrumbs={breadcrumbs}>
